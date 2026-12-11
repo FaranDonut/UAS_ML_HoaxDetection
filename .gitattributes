@@ -1,0 +1,2 @@
+# Gunakan Git LFS untuk file CSV besar (>45 MB) agar aman diunggah ke GitHub
+data/raw/*.csv filter=lfs diff=lfs merge=lfs -text

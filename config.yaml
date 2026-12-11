@@ -1,0 +1,36 @@
+project:
+  name: "Klasifikasi Hoaks vs Disinformasi & Pemetaan Topik Laporan Klarifikasi Komdigi (2018-2026)"
+  course: "Pembelajaran Mesin (SDT124307)"
+  institution: "Universitas Pembangunan Nasional Veteran Jakarta"
+  random_state: 42
+
+paths:
+  raw_data: "data/raw/komdigi_hoaks.csv"
+  processed_data: "data/processed/komdigi_hoaks_clean.csv"
+  figures_dir: "results/figures"
+  metrics_dir: "results/metrics"
+  models_dir: "results/models"
+
+preprocessing:
+  supervised_min_year: 2018
+  supervised_max_year: 2023
+  min_tokens: 5
+  remove_leakage_terms: true
+
+features:
+  max_features: 15000
+  ngram_range: [1, 2]
+  min_df: 3
+  max_df: 0.90
+  sublinear_tf: true
+
+evaluation:
+  test_size: 0.20
+  cv_folds: 5
+  temporal_train_max_year: 2022
+  temporal_test_year: 2023
+
+topic_modeling:
+  n_topics: 8
+  max_features: 8000
+  top_n_words: 10

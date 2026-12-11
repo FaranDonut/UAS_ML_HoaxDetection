@@ -1,0 +1,115 @@
+{
+ "slides": [
+  {
+   "n": 1,
+   "kind": "cover",
+   "title": "Klasifikasi Hoaks vs. Disinformasi & Pemetaan Topik Komdigi",
+   "bg": "1B2A41",
+   "has_notes": true
+  },
+  {
+   "n": 2,
+   "kind": "kpi_row",
+   "title": "Audit 16.674 artikel Komdigi mengungkap kebocoran label dan pergeseran taksonomi",
+   "bg": "FFFFFF",
+   "kicker": "01 \u00b7 Audit Data & Masalah",
+   "icon": "dataset",
+   "has_notes": true
+  },
+  {
+   "n": 3,
+   "kind": "split_image",
+   "title": "Preprocessing anti-leakage dan fitur TF-IDF",
+   "bg": "EEF2F8",
+   "kicker": "02 \u00b7 Preprocessing & Fitur",
+   "has_notes": true
+  },
+  {
+   "n": 4,
+   "kind": "steps",
+   "title": "Empat lapis validasi menguji akurasi, stabilitas, dan generalisasi lintas waktu",
+   "bg": "FFFFFF",
+   "kicker": "03 \u00b7 Desain Eksperimen",
+   "has_notes": true
+  },
+  {
+   "n": 5,
+   "kind": "chart",
+   "title": "Model linear mengungguli Naive Bayes dan Random Forest",
+   "bg": "EEF2F8",
+   "kicker": "04 \u00b7 Evaluasi Model",
+   "has_notes": true
+  },
+  {
+   "n": 6,
+   "kind": "table",
+   "title": "Ringkasan metrik evaluasi dan efisiensi waktu latih",
+   "bg": "FFFFFF",
+   "kicker": "05 \u00b7 Matriks Metrik",
+   "has_notes": true
+  },
+  {
+   "n": 7,
+   "kind": "comparison",
+   "title": "Pola leksikal menegaskan perbedaan Hoaks dan Disinformasi",
+   "bg": "EEF2F8",
+   "kicker": "06 \u00b7 Interpretabilitas Model",
+   "icon": "videocam",
+   "has_notes": true
+  },
+  {
+   "n": 8,
+   "kind": "hero_stat",
+   "title": "33,7%",
+   "bg": "FFFFFF",
+   "icon": "analytics",
+   "has_notes": true
+  },
+  {
+   "n": 9,
+   "kind": "chart",
+   "title": "Konten visual keliru dan kesehatan mendominasi korpus Komdigi",
+   "bg": "EEF2F8",
+   "kicker": "08 \u00b7 Topic Modeling (NMF)",
+   "has_notes": true
+  },
+  {
+   "n": 10,
+   "kind": "closing",
+   "title": "Model linear bebas leakage tangguh dan siap dikembangkan",
+   "bg": "1B2A41",
+   "kicker": "09 \u00b7 Kesimpulan & Saran",
+   "icon": "code",
+   "has_notes": true
+  },
+  {
+   "n": 11,
+   "kind": "sources",
+   "title": "Referensi & Sumber Data",
+   "bg": "1B2A41",
+   "kicker": "References",
+   "has_notes": true
+  }
+ ],
+ "warnings": [],
+ "theme": {
+  "bg_dark": "1B2A41",
+  "bg_light": "FFFFFF",
+  "tint": "EEF2F8",
+  "accent": "2563EB",
+  "accent2": "B45309",
+  "text": "0F172A",
+  "muted": "64748B",
+  "on_dark": "FFFFFF",
+  "on_dark_muted": "CBD5E1",
+  "display_font": "Cambria",
+  "body_font": "Calibri",
+  "card_style": "tint",
+  "radius": 0.12,
+  "footer": "",
+  "page_numbers": false,
+  "kicker_numbering": false,
+  "alternate_tint_slides": true,
+  "size": "16:9"
+ }
+}

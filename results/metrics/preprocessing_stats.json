@@ -1,0 +1,14 @@
+{
+  "total_raw_rows": 16674,
+  "dropped_short_or_empty_rows": 2,
+  "retained_clean_rows": 16672,
+  "label_distribution_all": {
+    "HOAKS": 11395,
+    "DISINFORMASI": 5229,
+    "LAINNYA": 48
+  },
+  "date_min": "2018-12-06 15:53:14",
+  "date_max": "2026-11-26 23:08:00",
+  "avg_token_count": 67.8,
+  "median_token_count": 65.0
+}

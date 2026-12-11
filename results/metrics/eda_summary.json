@@ -1,0 +1,80 @@
+{
+  "yearly_counts": {
+    "2018": {
+      "HOAKS": 12,
+      "DISINFORMASI": 1,
+      "LAINNYA": 0
+    },
+    "2019": {
+      "HOAKS": 2098,
+      "DISINFORMASI": 1675,
+      "LAINNYA": 7
+    },
+    "2020": {
+      "HOAKS": 1709,
+      "DISINFORMASI": 1681,
+      "LAINNYA": 3
+    },
+    "2021": {
+      "HOAKS": 1059,
+      "DISINFORMASI": 739,
+      "LAINNYA": 18
+    },
+    "2022": {
+      "HOAKS": 1024,
+      "DISINFORMASI": 495,
+      "LAINNYA": 9
+    },
+    "2023": {
+      "HOAKS": 973,
+      "DISINFORMASI": 638,
+      "LAINNYA": 8
+    },
+    "2024": {
+      "HOAKS": 1928,
+      "DISINFORMASI": 0,
+      "LAINNYA": 3
+    },
+    "2025": {
+      "HOAKS": 1268,
+      "DISINFORMASI": 0,
+      "LAINNYA": 0
+    },
+    "2026": {
+      "HOAKS": 1324,
+      "DISINFORMASI": 0,
+      "LAINNYA": 0
+    }
+  },
+  "supervised_subset_2018_2023": {
+    "total": 12104,
+    "counts": {
+      "HOAKS": 6875,
+      "DISINFORMASI": 5229
+    },
+    "median_tokens_by_label": {
+      "DISINFORMASI": 67.0,
+      "HOAKS": 62.0
+    },
+    "mean_tokens_by_label": {
+      "DISINFORMASI": 69.43,
+      "HOAKS": 64.97
+    },
+    "median_views_by_label": {
+      "DISINFORMASI": 2181.0,
+      "HOAKS": 2076.0
+    },
+    "mean_views_by_label": {
+      "DISINFORMASI": 3351.96,
+      "HOAKS": 3215.05
+    }
+  },
+  "topics_column_distribution": {
+    "Hoaks": 16096,
+    "Penipuan": 249,
+    "Pejabat Publik": 124,
+    "Masyarakat Digital": 102,
+    "Program/Kebijakan": 51,
+    "Kesehatan": 50
+  }
+}
