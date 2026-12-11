@@ -1,4 +1,39 @@
 {
+  "n_rows": 16674,
+  "n_cols": 13,
+  "date_min": "2018-12-06 15:53:14",
+  "date_max": "2026-11-26 23:08:00",
+  "label_counts": {
+    "HOAKS": 11395,
+    "DISINFORMASI": 5229,
+    "LAINNYA": 50
+  },
+  "leakage_audit": {
+    "body_kategori:": {
+      "count": 14770,
+      "pct": 88.58
+    },
+    "body_link counter": {
+      "count": 16589,
+      "pct": 99.49
+    },
+    "body_disinformasi": {
+      "count": 5241,
+      "pct": 31.43
+    },
+    "body_hoaks": {
+      "count": 11808,
+      "pct": 70.82
+    },
+    "slug_label_kw": {
+      "count": 16625,
+      "pct": 99.71
+    },
+    "url_label_kw": {
+      "count": 16674,
+      "pct": 100.0
+    }
+  },
   "yearly_counts": {
     "2018": {
       "HOAKS": 12,
@@ -8,7 +43,7 @@
     "2019": {
       "HOAKS": 2098,
       "DISINFORMASI": 1675,
-      "LAINNYA": 7
+      "LAINNYA": 9
     },
     "2020": {
       "HOAKS": 1709,
@@ -45,36 +80,5 @@
       "DISINFORMASI": 0,
       "LAINNYA": 0
     }
-  },
-  "supervised_subset_2018_2023": {
-    "total": 12104,
-    "counts": {
-      "HOAKS": 6875,
-      "DISINFORMASI": 5229
-    },
-    "median_tokens_by_label": {
-      "DISINFORMASI": 67.0,
-      "HOAKS": 62.0
-    },
-    "mean_tokens_by_label": {
-      "DISINFORMASI": 69.43,
-      "HOAKS": 64.97
-    },
-    "median_views_by_label": {
-      "DISINFORMASI": 2181.0,
-      "HOAKS": 2076.0
-    },
-    "mean_views_by_label": {
-      "DISINFORMASI": 3351.96,
-      "HOAKS": 3215.05
-    }
-  },
-  "topics_column_distribution": {
-    "Hoaks": 16096,
-    "Penipuan": 249,
-    "Pejabat Publik": 124,
-    "Masyarakat Digital": 102,
-    "Program/Kebijakan": 51,
-    "Kesehatan": 50
   }
 }

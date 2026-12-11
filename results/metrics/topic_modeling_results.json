@@ -1,43 +1,70 @@
 {
-  "n_documents": 16672,
-  "n_topics": 8,
-  "reconstruction_err": 125.3131,
+  "method": "Latent Dirichlet Allocation (LDA, 8 topik)",
+  "n_documents": 16674,
   "topics": [
     {
-      "topic_id": 4,
-      "top_words": [
-        "video",
-        "foto",
-        "kejadian",
-        "seorang",
-        "warga",
-        "peristiwa",
-        "kota",
-        "anak",
-        "jakarta",
-        "jawa"
-      ],
-      "document_count": 5229,
-      "document_pct": 31.36,
-      "median_views": 1785.0
-    },
-    {
-      "topic_id": 3,
+      "topic_id": 8,
       "top_words": [
         "covid",
         "vaksin",
         "virus",
         "corona",
         "kesehatan",
+        "sakit",
         "pasien",
-        "penyakit",
-        "pesan",
-        "positif",
-        "meninggal"
+        "penyakit"
       ],
-      "document_count": 2930,
-      "document_pct": 17.57,
-      "median_views": 2521.5
+      "document_count": 2819,
+      "document_pct": 16.91,
+      "median_views": 2604.0
+    },
+    {
+      "topic_id": 3,
+      "top_words": [
+        "video",
+        "indonesia",
+        "judul",
+        "gambar",
+        "berjudul",
+        "negara",
+        "facebook",
+        "layar"
+      ],
+      "document_count": 2365,
+      "document_pct": 14.18,
+      "median_views": 1823.0
+    },
+    {
+      "topic_id": 2,
+      "top_words": [
+        "akun",
+        "whatsapp",
+        "mengatasnamakan",
+        "pesan",
+        "masyarakat",
+        "kabupaten",
+        "kota",
+        "nomor"
+      ],
+      "document_count": 2355,
+      "document_pct": 14.12,
+      "median_views": 1424.0
+    },
+    {
+      "topic_id": 7,
+      "top_words": [
+        "video",
+        "anak",
+        "kota",
+        "warga",
+        "kabupaten",
+        "korban",
+        "jalan",
+        "kejadian"
+      ],
+      "document_count": 2304,
+      "document_pct": 13.82,
+      "median_views": 1760.5
     },
     {
       "topic_id": 1,
@@ -47,197 +74,75 @@
         "prabowo",
         "widodo",
         "joko",
-        "video",
-        "foto",
-        "subianto",
-        "indonesia",
-        "gibran"
-      ],
-      "document_count": 2637,
-      "document_pct": 15.82,
-      "median_views": 1728.0
-    },
-    {
-      "topic_id": 0,
-      "top_words": [
-        "akun",
-        "mengatasnamakan",
-        "whatsapp",
-        "bupati",
-        "kabupaten",
-        "pesan",
-        "penipuan",
-        "nomor",
-        "masyarakat",
-        "profil"
-      ],
-      "document_count": 1796,
-      "document_pct": 10.77,
-      "median_views": 1292.0
-    },
-    {
-      "topic_id": 5,
-      "top_words": [
-        "bantuan",
-        "dana",
-        "juta",
-        "program",
-        "bpjs",
-        "kementerian",
-        "purbaya",
-        "keuangan",
-        "sebesar",
+        "ketua",
+        "kpu",
         "menteri"
       ],
-      "document_count": 1288,
-      "document_pct": 7.73,
-      "median_views": 1169.0
+      "document_count": 1857,
+      "document_pct": 11.14,
+      "median_views": 1646.0
+    },
+    {
+      "topic_id": 4,
+      "top_words": [
+        "foto",
+        "video",
+        "seorang",
+        "tni",
+        "polisi",
+        "suara",
+        "facebook",
+        "aksi"
+      ],
+      "document_count": 1834,
+      "document_pct": 11.0,
+      "median_views": 1674.0
     },
     {
       "topic_id": 6,
       "top_words": [
         "surat",
-        "mengatasnamakan",
-        "undangan",
-        "panggilan",
-        "seleksi",
-        "rekrutmen",
-        "tes",
-        "karyawan",
-        "persero",
-        "calon"
-      ],
-      "document_count": 1198,
-      "document_pct": 7.19,
-      "median_views": 1913.0
-    },
-    {
-      "topic_id": 7,
-      "top_words": [
         "bank",
-        "undian",
-        "berhadiah",
+        "bantuan",
         "indonesia",
-        "bri",
-        "nasabah",
-        "hadiah",
-        "tautan",
-        "mengatasnamakan",
-        "akun"
+        "dana",
+        "juta",
+        "pemerintah",
+        "kementerian"
       ],
-      "document_count": 831,
-      "document_pct": 4.98,
-      "median_views": 1857.0
+      "document_count": 1810,
+      "document_pct": 10.86,
+      "median_views": 1832.5
     },
     {
-      "topic_id": 2,
+      "topic_id": 5,
       "top_words": [
-        "lowongan",
         "tautan",
         "kerja",
+        "lowongan",
+        "situs",
         "pendaftaran",
-        "mengarah",
-        "telegram",
-        "laman",
-        "pekerjaan",
-        "rekrutmen",
-        "data"
+        "akun",
+        "kesehatan",
+        "indonesia"
       ],
-      "document_count": 763,
-      "document_pct": 4.58,
-      "median_views": 1098.0
+      "document_count": 1330,
+      "document_pct": 7.98,
+      "median_views": 1604.0
     }
   ],
-  "topic_by_year": {
-    "2018": {
-      "0": 0,
-      "1": 2,
-      "2": 0,
-      "3": 4,
-      "4": 5,
-      "5": 0,
-      "6": 2,
-      "7": 0
+  "backup_multiclass_topics_2024_2026": {
+    "n_samples": 576,
+    "class_counts": {
+      "Penipuan": 249,
+      "Pejabat Publik": 124,
+      "Masyarakat Digital": 102,
+      "Program/Kebijakan": 51,
+      "Kesehatan": 50
     },
-    "2019": {
-      "0": 65,
-      "1": 792,
-      "2": 49,
-      "3": 539,
-      "4": 1806,
-      "5": 90,
-      "6": 336,
-      "7": 103
-    },
-    "2020": {
-      "0": 215,
-      "1": 444,
-      "2": 67,
-      "3": 1122,
-      "4": 1122,
-      "5": 115,
-      "6": 233,
-      "7": 75
-    },
-    "2021": {
-      "0": 229,
-      "1": 127,
-      "2": 45,
-      "3": 622,
-      "4": 430,
-      "5": 110,
-      "6": 160,
-      "7": 93
-    },
-    "2022": {
-      "0": 342,
-      "1": 159,
-      "2": 73,
-      "3": 236,
-      "4": 372,
-      "5": 71,
-      "6": 143,
-      "7": 132
-    },
-    "2023": {
-      "0": 293,
-      "1": 385,
-      "2": 42,
-      "3": 148,
-      "4": 450,
-      "5": 80,
-      "6": 114,
-      "7": 107
-    },
-    "2024": {
-      "0": 439,
-      "1": 289,
-      "2": 123,
-      "3": 148,
-      "4": 441,
-      "5": 180,
-      "6": 116,
-      "7": 195
-    },
-    "2025": {
-      "0": 120,
-      "1": 214,
-      "2": 179,
-      "3": 49,
-      "4": 347,
-      "5": 238,
-      "6": 44,
-      "7": 77
-    },
-    "2026": {
-      "0": 93,
-      "1": 225,
-      "2": 185,
-      "3": 62,
-      "4": 256,
-      "5": 404,
-      "6": 50,
-      "7": 49
-    }
+    "model": "LinearSVC (TF-IDF, class_weight=balanced)",
+    "cv5_accuracy": 0.7812,
+    "cv5_f1_macro": 0.7225,
+    "cv5_f1_weighted": 0.7684
   }
 }
