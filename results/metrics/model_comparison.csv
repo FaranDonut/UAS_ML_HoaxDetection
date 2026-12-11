@@ -1,6 +1,6 @@
 Model,CV_F1_Macro,Holdout_Acc,Holdout_F1_Macro,Holdout_ROC_AUC,Temporal2023_F1,Temporal2023_AUC,Fit_Sec
-Multinomial Naive Bayes,0.7288,0.715,0.7149,0.8211,0.773,0.8533,1.28
-Complement Naive Bayes,0.7223,0.6968,0.6958,0.8211,0.7704,0.8533,1.48
-Logistic Regression,0.7515,0.7518,0.7514,0.8493,0.7779,0.8656,1.4
-Linear SVM (Calibrated),0.7514,0.7584,0.7549,0.8459,0.771,0.8594,1.26
-Random Forest,0.7368,0.7257,0.7257,0.8348,0.773,0.8654,3.95
+Multinomial Naive Bayes,0.7288,0.715,0.7149,0.8211,0.773,0.8533,1.38
+Complement Naive Bayes,0.7223,0.6968,0.6958,0.8211,0.7704,0.8533,1.32
+Logistic Regression,0.7515,0.7518,0.7514,0.8493,0.7779,0.8656,1.24
+Linear SVM (Calibrated),0.7514,0.7584,0.7549,0.8459,0.771,0.8594,1.39
+Random Forest,0.7368,0.7257,0.7257,0.8348,0.773,0.8654,3.59

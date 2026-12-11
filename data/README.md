@@ -6,12 +6,12 @@ Dokumen ini merupakan dokumentasi resmi dataset yang digunakan dalam proyek **UA
 
 - **Nama File:** `data/raw/komdigi_hoaks.csv`
 - **Sumber Data:** Portal resmi klarifikasi hoaks Kementerian Komunikasi dan Digital Republik Indonesia (Komdigi, sebelumnya Kominfo) — `https://www.komdigi.go.id/berita/berita-hoaks`
-- **Ukuran File:** 46,93 MB (49.208.117 byte)
+- **Ukuran File:** 46,93 MB (49.213.729 byte)
 - **Integritas File (SHA-256):** `745bdd6ffdfbed5f0cdd803f651cb098be014a2ff2532ec05b031df79739628e`
 - **Jumlah Rekaman:** 16.674 baris, 13 kolom (0 baris duplikat penuh)
 - **Rentang Temporal:** 6 Desember 2018 hingga 26 November 2026
 - **Bahasa:** Bahasa Indonesia
-- **Status Modifikasi:** File `data/raw/komdigi_hoaks.csv` dipertahankan **100% asli** tanpa perubahan apa pun. Seluruh hasil pembersihan disimpan terpisah pada `data/processed/komdigi_hoaks_clean.csv` saat pipeline dijalankan.
+- **Status Modifikasi:** File `data/raw/komdigi_hoaks.csv` dipertahankan **100% asli** tanpa perubahan apa pun. Seluruh hasil pembersihan disimpan terpisah pada `data/processed/komdigi_hoaks_clean.csv` saat notebook dijalankan.
 
 ## 2. Kamus Data (Data Dictionary)
 
@@ -34,5 +34,5 @@ Dokumen ini merupakan dokumentasi resmi dataset yang digunakan dalam proyek **UA
 ## 3. Catatan Metodologis & Temuan Kualitas Data
 
 1. **Normalisasi Label Target:** Label biner `HOAKS` vs. `DISINFORMASI` diekstrak dari prefix kurung siku pada kolom `title`, termasuk koreksi variasi penulisan (typo minor seperti `[HOAK]`, `[DISNFORMASI]`, `[DINSINFORMASI]`, `[DISINFOMASI]`).
-2. **Pencegahan Data Leakage:** Sebanyak 88,6% rekaman pada `body_text` menyertakan label eksplisit seperti `Kategori: Disinformasi` atau `Kategori: Hoaks` serta URL sumber pada `Link Counter:`. Dalam pipeline `src/preprocessing.py`, prefix judul, frasa `Kategori: <label>`, bagian `Link Counter:`, serta kata eksplisit label (`hoaks`, `hoax`, `disinformasi`, `misinformasi`) dihapus sepenuhnya agar model hanya belajar dari substansi narasi.
+2. **Pencegahan Data Leakage:** Sebanyak 88,6% rekaman pada `body_text` menyertakan label eksplisit seperti `Kategori: Disinformasi` atau `Kategori: Hoaks` serta URL sumber pada `Link Counter:`. Pada Tahap `03 — Data Preprocessing` di `notebooks/UAS_Pembelajaran_Mesin_Komdigi_Hoaks.ipynb`, prefix judul, frasa `Kategori: <label>`, bagian `Link Counter:`, serta kata eksplisit label (`hoaks`, `hoax`, `disinformasi`, `misinformasi`) dihapus sepenuhnya agar model hanya belajar dari substansi narasi.
 3. **Pergeseran Taksonomi Editorial (2024–2026):** Pada periode 2018–2023, Komdigi membedakan secara aktif antara `[HOAKS]` (6.875 dokumen bersih) dan `[DISINFORMASI]` (5.229 dokumen bersih). Mulai 2024 hingga 2026, seluruh 4.523 dokumen baru menggunakan label seragam `[HOAKS]`. Oleh karena itu, pelatihan klasifikasi terbimbing dilakukan secara terkontrol pada periode 2018–2023, sedangkan data 2024–2026 digunakan untuk analisis *retro-labeling* dan pemodelan topik lintas periode.
