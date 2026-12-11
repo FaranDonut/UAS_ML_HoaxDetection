@@ -16,15 +16,6 @@ Seluruh alur implementasi disusun secara **satu kesatuan (*self-contained*)** di
 6. **06 — Deployment:** Serialisasi artefak model terbaik (`best_model_komdigi_hoaks.joblib`) beserta metadata (`model_metadata.json`) dan fungsi inferensi siap-pakai `predict_komdigi_article(title, body_text)`.
 7. **07 — Monitoring:** Pemantauan *data & concept drift* pada periode produksi 2024–2026 (*retro-labeling* 4.523 artikel), pelacakan *Out-of-Vocabulary (OOV) rate* dan *prediction confidence* tahunan (2019–2026), serta aturan *alerting* untuk *retraining*.
 
-## Ringkasan Hasil Eksperimen
-
-| Algoritma | CV 5-Fold Macro-F1 | Hold-out Accuracy | Hold-out Macro-F1 | Hold-out ROC-AUC | Temporal 2023 Macro-F1 |
-|---|---:|---:|---:|---:|---:|
-| **Linear SVM (Calibrated)** | 0,7514 | **0,7584** | **0,7549** | 0,8459 | 0,7710 |
-| **Logistic Regression** | **0,7515** | 0,7518 | 0,7514 | **0,8493** | **0,7779** |
-| Random Forest | 0,7368 | 0,7257 | 0,7257 | 0,8348 | 0,7730 |
-| Multinomial Naive Bayes | 0,7288 | 0,7150 | 0,7149 | 0,8211 | 0,7730 |
-| Complement Naive Bayes | 0,7223 | 0,6968 | 0,6958 | 0,8211 | 0,7704 |
 
 ## Struktur Direktori
 
@@ -87,23 +78,10 @@ uas-pembelajaran-mesin-komdigi-hoaks/
 2. Pilih menu **Kernel → Restart & Run All** (atau **Run All** di VS Code / Google Colab) untuk mengeksekusi seluruh 7 tahapan ML Workflow secara berurutan dari atas ke bawah.
 3. Seluruh output (data bersih, 6 grafik PNG, metrik CSV/JSON, model `.joblib`, dan laporan monitoring) akan diperbarui otomatis ke direktori `data/processed/` dan `results/`.
 
-## Panduan Inisialisasi Git & Unggah ke GitHub
-
-Karena file dataset asli `data/raw/komdigi_hoaks.csv` berukuran **46,93 MB** (mendekati ambang peringatan 50 MB GitHub), repository ini sudah dilengkapi `.gitattributes` untuk **Git LFS**.
-
-```bash
-git init
-git lfs install          # Opsional namun direkomendasikan untuk file CSV besar
-git add .
-git commit -m "Initial commit: Proyek UAS Pembelajaran Mesin - Notebook ML Workflow Komdigi"
-git branch -M main
-git remote add origin https://github.com/<username>/<nama-repo>.git
-git push -u origin main
-```
 
 ## Deliverable UAS yang Disertakan
 
-1. **Source Code (Notebook):** `notebooks/UAS_Pembelajaran_Mesin_Komdigi_Hoaks.ipynb` (satu kesatuan 7 tahap ML Workflow, sudah teruji jalan 100%).
+1. **Source Code (Notebook):** `notebooks/UAS_Pembelajaran_Mesin_Komdigi_Hoaks.ipynb` 
 2. **Dataset & Dokumentasi:** `data/raw/komdigi_hoaks.csv` (asli tanpa perubahan) dan `data/README.md`.
 3. **Artikel Jurnal (PDF):** `docs/artikel_jurnal_uas_pembelajaran_mesin.pdf`.
 4. **Slide Presentasi (PPTX):** `docs/presentasi_uas_pembelajaran_mesin.pptx`.
