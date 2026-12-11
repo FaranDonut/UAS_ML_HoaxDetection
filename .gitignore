@@ -14,10 +14,6 @@ ENV/
 # Jupyter Notebook checkpoints
 .ipynb_checkpoints/
 
-# Generated large binary models & processed intermediates (reproducible via run_pipeline.py)
-data/processed/*.csv
-results/models/*.joblib
-
 # OS & Editor artifacts
 .DS_Store
 Thumbs.db

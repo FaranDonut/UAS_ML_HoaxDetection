@@ -4,67 +4,59 @@ Repository proyek **Ujian Akhir Semester (UAS) Pembelajaran Mesin (SDT124307)** 
 
 ## Deskripsi Proyek
 
-Proyek ini mengimplementasikan sistem pembelajaran mesin *end-to-end* pada domain **Sosial (Deteksi & Klasifikasi Informasi Palsu / NLP)** menggunakan korpus resmi klarifikasi hoaks Kementerian Komunikasi dan Digital Republik Indonesia (`komdigi_hoaks.csv`, **16.674 artikel**, Desember 2018 – November 2026).
+Proyek ini mengimplementasikan pipeline pembelajaran mesin *end-to-end* pada domain **Sosial (Deteksi & Klasifikasi Informasi Palsu / NLP)** menggunakan dataset resmi klarifikasi hoaks Kementerian Komunikasi dan Digital Republik Indonesia (`data/raw/komdigi_hoaks.csv`, **16.674 artikel**, Desember 2018 – November 2026).
 
-Kontribusi utama implementasi:
-1. **Audit Data & Pencegahan *Data Leakage*:** Mengidentifikasi dan menghapus kebocoran label eksplisit (`[HOAKS]`/`[DISINFORMASI]` di judul, frasa `Kategori: <label>` di awal/akhir teks, serta `Link Counter:`) agar evaluasi model objektif.
-2. **Penanganan Pergeseran Taksonomi Editorial (*Temporal Label Shift*):** Memisahkan subset klasifikasi terkontrol periode **2018–2023** (*N* = 12.104; 6.875 `HOAKS` vs. 5.229 `DISINFORMASI`) dari periode **2024–2026** (*N* = 4.523) yang seluruhnya diseragamkan menjadi label `[HOAKS]`.
-3. **Evaluasi Komparatif 5 Algoritma Machine Learning:** Membandingkan **Multinomial Naive Bayes**, **Complement Naive Bayes**, **Logistic Regression**, **Linear SVM (Calibrated)**, dan **Random Forest** menggunakan fitur TF-IDF unigram–bigram pada skema **Stratified 5-Fold Cross-Validation**, **Hold-out 80:20**, dan **Temporal Generalization Test (Train 2018–2022, Test 2023)**.
-4. **Analisis Interpretabilitas, *Retro-Labeling*, & *Topic Modeling*:** Mengekstrak fitur n-gram paling diskriminatif, mengestimasi proporsi disinformasi pada artikel 2024–2026, serta memetakan 8 klaster tema utama pada seluruh 16.672 dokumen bersih menggunakan **Non-Negative Matrix Factorization (NMF)**.
+Seluruh alur implementasi disusun secara **satu kesatuan (*self-contained*)** di dalam satu Jupyter Notebook (`notebooks/UAS_Pembelajaran_Mesin_Komdigi_Hoaks.ipynb`) mengikuti **7 tahapan Machine Learning Workflow**:
+
+1. **01 — Data Collecting:** Pemuatan dataset asli `komdigi_hoaks.csv` tanpa perubahan, validasi skema 13 kolom, dan verifikasi *checksum* SHA-256.
+2. **02 — Exploratory Data Analysis (EDA):** Audit kualitas data, identifikasi kebocoran data (*data leakage*) berupa frasa `Kategori:` (88,6%) dan `Link Counter:` (99,5%), serta temuan pergeseran taksonomi editorial 2024–2026.
+3. **03 — Data Preprocessing:** Normalisasi label target (`HOAKS` vs. `DISINFORMASI`), pembersihan teks bahasa Indonesia bebas *data leakage*, ekstraksi fitur TF-IDF unigram–bigram (15.000 fitur), serta pemetaan 8 klaster topik korpus dengan NMF.
+4. **04 — Model Training:** Pelatihan 5 algoritma Machine Learning (**Multinomial Naive Bayes**, **Complement Naive Bayes**, **Logistic Regression**, **Linear SVM (Calibrated)**, dan **Random Forest**) pada skema **Stratified 5-Fold CV**, **Hold-out 80:20**, dan **Temporal Split (uji tahun 2023)**.
+5. **05 — Model Evaluation:** Perbandingan metrik lengkap (Accuracy, Precision, Recall, Macro-F1, ROC-AUC), Kurva ROC, Confusion Matrix, interpretabilitas 16 fitur N-gram paling diskriminatif, dan *Error Analysis*.
+6. **06 — Deployment:** Serialisasi artefak model terbaik (`best_model_komdigi_hoaks.joblib`) beserta metadata (`model_metadata.json`) dan fungsi inferensi siap-pakai `predict_komdigi_article(title, body_text)`.
+7. **07 — Monitoring:** Pemantauan *data & concept drift* pada periode produksi 2024–2026 (*retro-labeling* 4.523 artikel), pelacakan *Out-of-Vocabulary (OOV) rate* dan *prediction confidence* tahunan (2019–2026), serta aturan *alerting* untuk *retraining*.
 
 ## Ringkasan Hasil Eksperimen
 
-| Algoritma | CV 5-Fold Macro-F1 | Hold-out Accuracy | Hold-out Macro-F1 | Hold-out ROC-AUC | Temporal 2023 Macro-F1 | Waktu Latih (dtk) |
-|---|---:|---:|---:|---:|---:|---:|
-| **Linear SVM (Calibrated)** | 0,7514 | **0,7584** | **0,7549** | 0,8459 | 0,7710 | 1,32 |
-| **Logistic Regression** | **0,7515** | 0,7518 | 0,7514 | **0,8493** | **0,7779** | 1,60 |
-| Random Forest | 0,7368 | 0,7257 | 0,7257 | 0,8348 | 0,7730 | 3,97 |
-| Multinomial Naive Bayes | 0,7288 | 0,7150 | 0,7149 | 0,8211 | 0,7730 | 1,31 |
-| Complement Naive Bayes | 0,7223 | 0,6968 | 0,6958 | 0,8211 | 0,7704 | 1,26 |
+| Algoritma | CV 5-Fold Macro-F1 | Hold-out Accuracy | Hold-out Macro-F1 | Hold-out ROC-AUC | Temporal 2023 Macro-F1 |
+|---|---:|---:|---:|---:|---:|
+| **Linear SVM (Calibrated)** | 0,7514 | **0,7584** | **0,7549** | 0,8459 | 0,7710 |
+| **Logistic Regression** | **0,7515** | 0,7518 | 0,7514 | **0,8493** | **0,7779** |
+| Random Forest | 0,7368 | 0,7257 | 0,7257 | 0,8348 | 0,7730 |
+| Multinomial Naive Bayes | 0,7288 | 0,7150 | 0,7149 | 0,8211 | 0,7730 |
+| Complement Naive Bayes | 0,7223 | 0,6968 | 0,6958 | 0,8211 | 0,7704 |
 
 ## Struktur Direktori
 
 ```text
 uas-pembelajaran-mesin-komdigi-hoaks/
-├── .gitattributes                            # Konfigurasi Git LFS untuk dataset CSV besar
-├── .gitignore                                # Pengecualian cache, venv, dan artefak sementara
-├── LICENSE                                   # Lisensi MIT
-├── README.md                                 # Dokumentasi utama proyek
-├── config.yaml                               # Konfigurasi terpusat path, fitur TF-IDF, dan evaluasi
-├── requirements.txt                          # Daftar dependensi Python
-├── run_pipeline.py                           # Entry point utama untuk menjalankan seluruh pipeline
+├── .gitattributes                                  # Konfigurasi Git LFS untuk dataset CSV besar
+├── .gitignore                                      # Pengecualian cache, venv, dan artefak sementara
+├── LICENSE                                         # Lisensi MIT
+├── README.md                                       # Dokumentasi utama repository
+├── requirements.txt                                # Daftar dependensi Python
 ├── data/
-│   ├── README.md                             # Dokumentasi kamus data & temuan kualitas dataset
+│   ├── README.md                                   # Dokumentasi kamus data & temuan kualitas dataset
 │   ├── raw/
-│   │   └── komdigi_hoaks.csv                 # Dataset asli Komdigi (16.674 baris, tidak dimodifikasi)
+│   │   └── komdigi_hoaks.csv                       # Dataset asli Komdigi (16.674 baris, tidak dimodifikasi)
 │   └── processed/
-│       └── .gitkeep                          # Output data bersih hasil run_pipeline.py
-├── src/
-│   ├── __init__.py
-│   ├── config.py                             # Loader file config.yaml
-│   ├── data_loader.py                        # Pemuatan & validasi skema dataset asli
-│   ├── preprocessing.py                      # Pembersihan teks Indonesia, anti-leakage, normalisasi label
-│   ├── eda.py                                # Exploratory Data Analysis & pembuatan grafik EDA
-│   ├── modeling.py                           # Pelatihan 5 model ML, CV, Hold-out, Temporal, Retro-labeling
-│   └── topic_modeling.py                     # Pemodelan topik NMF pada korpus 2018–2026
+│       └── .gitkeep                                # Output data bersih hasil eksekusi notebook
 ├── notebooks/
-│   └── 01_eksplorasi_dan_eksperimen_ml.ipynb # Notebook interaktif untuk reproduksi & eksplorasi
+│   └── UAS_Pembelajaran_Mesin_Komdigi_Hoaks.ipynb  # Notebook utama satu kesatuan (7 Tahap ML Workflow)
 ├── results/
-│   ├── figures/                              # 5 grafik hasil eksperimen beresolusi tinggi (220 DPI)
-│   ├── metrics/                              # File JSON & CSV seluruh metrik evaluasi
+│   ├── figures/                                    # 6 grafik hasil eksperimen & monitoring (220 DPI)
+│   ├── metrics/                                    # File CSV & JSON seluruh metrik evaluasi dan monitoring
 │   └── models/
-│       └── .gitkeep                          # Model terlatih (.joblib) hasil run_pipeline.py
-├── docs/
-│   ├── artikel_jurnal_uas_pembelajaran_mesin.pdf   # Artikel ilmiah lengkap (format jurnal PDF)
-│   └── presentasi_uas_pembelajaran_mesin.pptx      # Slide presentasi UAS (PowerPoint)
-└── tests/
-    └── test_preprocessing.py                 # Unit test modul preprocessing & anti-leakage
+│       └── .gitkeep                                # Artefak model .joblib hasil tahap Deployment di notebook
+└── docs/
+    ├── artikel_jurnal_uas_pembelajaran_mesin.pdf   # Artikel ilmiah lengkap (format jurnal PDF, 10 halaman)
+    └── presentasi_uas_pembelajaran_mesin.pptx      # Slide presentasi UAS (PowerPoint)
 ```
 
 ## Kebutuhan Dependensi
 
 - **Python** 3.10 atau lebih baru
-- Paket utama (tercantum di `requirements.txt`): `numpy`, `pandas`, `scipy`, `scikit-learn`, `matplotlib`, `seaborn`, `PyYAML`, `joblib`, `jupyter`, `pytest`.
+- Paket utama (tercantum di `requirements.txt`): `numpy`, `pandas`, `scipy`, `scikit-learn`, `matplotlib`, `joblib`, `jupyter`.
 
 ## Tahapan Instalasi
 
@@ -88,26 +80,12 @@ uas-pembelajaran-mesin-komdigi-hoaks/
 
 ## Cara Menjalankan Program
 
-### 1. Menjalankan Seluruh Pipeline End-to-End
-Perintah berikut memuat `data/raw/komdigi_hoaks.csv`, menjalankan preprocessing anti-leakage, menghasilkan seluruh grafik EDA, melatih serta mengevaluasi 5 algoritma ML, dan menjalankan NMF Topic Modeling:
-```bash
-python3 run_pipeline.py --config config.yaml
-```
-Output yang dihasilkan:
-- Data terproses: `data/processed/komdigi_hoaks_clean.csv`
-- Grafik resolusi tinggi: `results/figures/fig1_*.png` hingga `fig5_*.png`
-- Metrik terstruktur: `results/metrics/model_comparison.csv`, `modeling_results.json`, `eda_summary.json`, `topic_modeling_results.json`
-- Model terlatih: `results/models/best_model_pipeline.joblib` dan `best_model_full_2018_2023.joblib`
-
-### 2. Menjalankan Unit Test
-```bash
-python3 -m unittest discover -s tests -v
-```
-
-### 3. Membuka Jupyter Notebook Interaktif
-```bash
-jupyter notebook notebooks/01_eksplorasi_dan_eksperimen_ml.ipynb
-```
+1. Jalankan Jupyter Notebook dari root direktori repository:
+   ```bash
+   jupyter notebook notebooks/UAS_Pembelajaran_Mesin_Komdigi_Hoaks.ipynb
+   ```
+2. Pilih menu **Kernel → Restart & Run All** (atau **Run All** di VS Code / Google Colab) untuk mengeksekusi seluruh 7 tahapan ML Workflow secara berurutan dari atas ke bawah.
+3. Seluruh output (data bersih, 6 grafik PNG, metrik CSV/JSON, model `.joblib`, dan laporan monitoring) akan diperbarui otomatis ke direktori `data/processed/` dan `results/`.
 
 ## Panduan Inisialisasi Git & Unggah ke GitHub
 
@@ -117,7 +95,7 @@ Karena file dataset asli `data/raw/komdigi_hoaks.csv` berukuran **46,93 MB** (me
 git init
 git lfs install          # Opsional namun direkomendasikan untuk file CSV besar
 git add .
-git commit -m "Initial commit: Proyek UAS Pembelajaran Mesin - Klasifikasi Hoaks Komdigi"
+git commit -m "Initial commit: Proyek UAS Pembelajaran Mesin - Notebook ML Workflow Komdigi"
 git branch -M main
 git remote add origin https://github.com/<username>/<nama-repo>.git
 git push -u origin main
@@ -125,7 +103,7 @@ git push -u origin main
 
 ## Deliverable UAS yang Disertakan
 
-1. **Source Code:** Seluruh modul `src/`, `run_pipeline.py`, `notebooks/01_eksplorasi_dan_eksperimen_ml.ipynb`, dan `tests/`.
+1. **Source Code (Notebook):** `notebooks/UAS_Pembelajaran_Mesin_Komdigi_Hoaks.ipynb` (satu kesatuan 7 tahap ML Workflow, sudah teruji jalan 100%).
 2. **Dataset & Dokumentasi:** `data/raw/komdigi_hoaks.csv` (asli tanpa perubahan) dan `data/README.md`.
 3. **Artikel Jurnal (PDF):** `docs/artikel_jurnal_uas_pembelajaran_mesin.pdf`.
 4. **Slide Presentasi (PPTX):** `docs/presentasi_uas_pembelajaran_mesin.pptx`.
