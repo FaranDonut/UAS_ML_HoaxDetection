@@ -1,5 +1,5 @@
 Model,CV_Acc,Test_Acc,F1_Macro,F1_Weighted,ROC_AUC,PR_AUC,Fit_Sec
-Support Vector Machine (SVM),0.7581,0.7646,0.7612,0.765,0.8554,0.8113,6.76
-Logistic Regression (LR),0.7588,0.7621,0.759,0.7627,0.8555,0.8107,4.95
-Gradient Boosting (GB),0.7342,0.7431,0.7421,0.7443,0.831,0.7662,8.7
-Naive Bayes (NB - Baseline),0.7319,0.7121,0.712,0.7111,0.8257,0.7711,2.49
+Support Vector Machine (SVM),0.7581,0.7646,0.7612,0.765,0.8554,0.8113,5.36
+Logistic Regression (LR),0.7588,0.7621,0.759,0.7627,0.8555,0.8107,5.53
+Gradient Boosting (GB),0.7342,0.7431,0.7421,0.7443,0.831,0.7662,6.49
+Naive Bayes (NB - Baseline),0.7319,0.7121,0.712,0.7111,0.8257,0.7711,3.05
