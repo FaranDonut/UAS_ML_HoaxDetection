@@ -1,65 +1,65 @@
 {
   "baseline_disinfo_pct": 43.2,
   "prod_2024_2026_n": 4523,
-  "prod_2024_2026_disinfo_pct": 33.67,
-  "prod_2024_2026_avg_oov_pct": 10.58,
+  "prod_2024_2026_disinfo_pct": 33.63,
+  "prod_2024_2026_avg_oov_pct": 10.55,
   "status_alert": "OK",
   "yearly_table": [
     {
       "year": 2019,
       "n_articles": 3782,
-      "pred_disinfo_pct": 46.64,
-      "avg_confidence": 69.66,
-      "avg_oov_pct": 12.34
+      "pred_disinfo_pct": 46.62,
+      "avg_confidence": 69.67,
+      "avg_oov_pct": 12.36
     },
     {
       "year": 2020,
       "n_articles": 3393,
-      "pred_disinfo_pct": 50.55,
+      "pred_disinfo_pct": 50.46,
       "avg_confidence": 71.78,
       "avg_oov_pct": 9.83
     },
     {
       "year": 2021,
       "n_articles": 1816,
-      "pred_disinfo_pct": 39.98,
-      "avg_confidence": 74.31,
-      "avg_oov_pct": 8.68
+      "pred_disinfo_pct": 39.92,
+      "avg_confidence": 74.3,
+      "avg_oov_pct": 8.66
     },
     {
       "year": 2022,
       "n_articles": 1528,
       "pred_disinfo_pct": 33.25,
       "avg_confidence": 78.86,
-      "avg_oov_pct": 8.3
+      "avg_oov_pct": 8.28
     },
     {
       "year": 2023,
       "n_articles": 1619,
-      "pred_disinfo_pct": 42.31,
+      "pred_disinfo_pct": 42.19,
       "avg_confidence": 75.9,
-      "avg_oov_pct": 7.35
+      "avg_oov_pct": 7.34
     },
     {
       "year": 2024,
       "n_articles": 1931,
-      "pred_disinfo_pct": 31.49,
-      "avg_confidence": 76.85,
+      "pred_disinfo_pct": 31.59,
+      "avg_confidence": 76.84,
       "avg_oov_pct": 9.8
     },
     {
       "year": 2025,
       "n_articles": 1268,
-      "pred_disinfo_pct": 38.64,
-      "avg_confidence": 71.2,
-      "avg_oov_pct": 10.77
+      "pred_disinfo_pct": 38.33,
+      "avg_confidence": 71.18,
+      "avg_oov_pct": 10.73
     },
     {
       "year": 2026,
       "n_articles": 1324,
       "pred_disinfo_pct": 32.1,
-      "avg_confidence": 70.35,
-      "avg_oov_pct": 11.53
+      "avg_confidence": 70.34,
+      "avg_oov_pct": 11.46
     }
   ]
 }
